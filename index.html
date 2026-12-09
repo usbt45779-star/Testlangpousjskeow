@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>My Mobile App</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+    body { background: #0f172a; color: #ffffff; max-width: 480px; margin: 0 auto; }
+    header {
+      background: #1e293b;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #334155;
+      position: sticky;
+      top: 0;
+    }
+    .title { font-size: 16px; font-weight: bold; }
+    .sub { font-size: 11px; color: #94a3b8; }
+    .btn-dl {
+      background: #22c55e;
+      color: #ffffff;
+      border: none;
+      border-radius: 20px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-dl:disabled {
+      background: #475569;
+      color: #cbd5e1;
+    }
+    .card {
+      background: #1e293b;
+      margin: 16px;
+      padding: 16px;
+      border-radius: 14px;
+      border: 1px solid #334155;
+    }
+    .card h2 { font-size: 15px; color: #38bdf8; margin-bottom: 6px; }
+    .card p { font-size: 13px; color: #cbd5e1; line-height: 1.5; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <div class="title">My Mobile App</div>
+      <div class="sub" id="st">Preparing installer...</div>
+    </div>
+    <button class="btn-dl" id="dlBtn">Download App</button>
+  </header>
+
+  <div class="card">
+    <h2>One-Tap App Install</h2>
+    <p>Kapag ready na ang installer sa itaas, pindutin lang ang <b>Download App</b> para lumabas agad ang official <b>Install</b> confirmation ng cellphone mo.</p>
+  </div>
+
+  <script>
+    var deferredPrompt = null;
+    var dlBtn = document.getElementById("dlBtn");
+    var st = document.getElementById("st");
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").then(function() {
+        st.textContent = "Service
